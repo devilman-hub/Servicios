@@ -1,0 +1,18 @@
+.formu-reseñas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+  margin: 20px auto;
+}
+.formu-reseñas textarea {
+  min-height: 80px;
+  padding: 8px;
+}
+.formu-reseñas button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}

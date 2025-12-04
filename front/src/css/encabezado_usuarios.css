@@ -1,0 +1,11 @@
+.encabezado-usuarios {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+}
+.encabezado-usuarios nav a {
+  margin: 0 10px;
+  color: white;
+  text-decoration: none;
+}
+

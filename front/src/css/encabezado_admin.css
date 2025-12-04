@@ -1,0 +1,10 @@
+.encabezado-admin {
+  background: #343a40;
+  color: white;
+  padding: 10px;
+}
+.encabezado-admin nav a {
+  margin: 0 10px;
+  color: #ffc107;
+  text-decoration: none;
+}

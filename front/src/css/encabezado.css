@@ -1,0 +1,98 @@
+/* Contenedor principal */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* Layout interno */
+.header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Marca / logo */
+.header__logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+/* Navegación */
+.header__nav {
+  display: flex;
+  gap: 14px;
+}
+
+.header__link {
+  color: #343a40;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.header__link:hover {
+  background: #f1f3f5;
+}
+
+/* Acciones */
+.header__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.header__btn {
+  background: #0d6efd;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.header__btn--outline {
+  background: transparent;
+  color: #0d6efd;
+  border: 1px solid #0d6efd;
+}
+
+/* Botón hamburguesa (opcional, sin JS) */
+.header__toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 6px;
+  margin-left: 8px;
+}
+
+.header__toggle-bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #343a40;
+  margin: 4px 0;
+  border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .header__inner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .header__nav,
+  .header__actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

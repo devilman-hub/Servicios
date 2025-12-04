@@ -1,0 +1,15 @@
+.carrusel {
+  text-align: center;
+  margin: 20px;
+}
+.carrusel-items {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.item {
+  background: #f0f0f0;
+  padding: 15px;
+  border-radius: 8px;
+}
+
