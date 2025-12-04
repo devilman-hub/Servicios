@@ -1,5 +1,4 @@
 <?php
-
 require_once "../config/database.php";
 require_once "../models/Usuario.php";
 
@@ -10,17 +9,13 @@ header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Credentials: true");
 header("Access-Control-Max-Age: 3600");
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    exit(0);
-}
-$data = json_decode(file_get_contents("php://input"));
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit(0);
 
-if(!$data){
+$data = json_decode(file_get_contents("php://input"));
+if (!$data) {
     echo json_encode(["error" => "No se recibieron datos"]);
     exit;
 }
-
-
 
 $db = (new Database())->connect();
 $usuario = new Usuario($db);
@@ -28,11 +23,13 @@ $usuario = new Usuario($db);
 $usuario->Nombre = $data->nombre;
 $usuario->Email = $data->email;
 $usuario->Telefono = $data->telefono;
-$usuario->Tipo_cliente = $data->tipo;
-$usuario->Contrasena = password_hash($data->password, PASSWORD_BCRYPT);
+$usuario->Contraseña = password_hash($data->contraseña, PASSWORD_BCRYPT);
+$usuario->Rol = $data->rol ?? 'usuario';
+$usuario->id_categoria = $data->id_categoria ?? null;
 
-if($usuario->registrar()){
+if ($usuario->registrar()) {
     echo json_encode(["message" => "Usuario registrado correctamente"]);
 } else {
     echo json_encode(["error" => "Error al registrar usuario"]);
 }
+?>

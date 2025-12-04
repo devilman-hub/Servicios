@@ -1,4 +1,4 @@
-import pool from "../config/db.js";
+import pool from "../db.js";
 import bcrypt from "bcryptjs";
 
 export async function registrarUsuario(req, res) {
@@ -11,7 +11,7 @@ export async function registrarUsuario(req, res) {
     );
     res.json({ success: true, message: "Usuario registrado" });
   } catch (error) {
-    res.status(500).json({ success: false, error });
+    res.status(500).json({ success: false, error: error.message });
   }
 }
 
@@ -20,6 +20,6 @@ export async function listarUsuarios(req, res) {
     const [rows] = await pool.query("SELECT * FROM usuario WHERE rol='usuario'");
     res.json(rows);
   } catch (error) {
-    res.status(500).json({ success: false, error });
+    res.status(500).json({ success: false, error: error.message });
   }
 }

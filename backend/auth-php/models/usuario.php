@@ -6,20 +6,19 @@ class Usuario {
     private $table = "usuario";
 
     public $Nombre;
-    public $email;
-    public $Teléfono;
+    public $Email;
+    public $Telefono;
     public $Contraseña;
     public $Rol;
     public $id_categoria;
 
-
     public function __construct($db) {
         $this->conn = $db;
     }
-    //registro
+
     public function registrar() {
         $query = "INSERT INTO $this->table 
-                  (Nombre, Email, Telefono, Contraseña, Rol)
+                  (nombre, email, telefono, contraseña, rol, id_categoria)
                   VALUES (:nombre, :email, :telefono, :contraseña, :rol, :id_categoria)";
 
         $stmt = $this->conn->prepare($query);
@@ -31,7 +30,7 @@ class Usuario {
         $stmt->bindParam(':rol', $this->Rol);
         $stmt->bindParam(':id_categoria', $this->id_categoria);
 
-
         return $stmt->execute();
     }
 }
+?>

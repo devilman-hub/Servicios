@@ -13,7 +13,7 @@ router.post("/", async (req, res) => {
     );
     res.json({ success: true, message: "Reseña creada" });
   } catch (error) {
-    res.status(500).json({ success: false, error });
+    res.status(500).json({ success: false, error: error.message });
   }
 });
 
@@ -21,10 +21,13 @@ router.post("/", async (req, res) => {
 router.get("/:id_tecnico", async (req, res) => {
   const { id_tecnico } = req.params;
   try {
-    const [rows] = await pool.query("SELECT * FROM reseña WHERE id_tecnico = ?", [id_tecnico]);
+    const [rows] = await pool.query(
+      "SELECT r.*, u.nombre AS nombre_usuario FROM reseña r JOIN usuario u ON r.id_usuario = u.id_usuario WHERE r.id_tecnico = ?",
+      [id_tecnico]
+    );
     res.json(rows);
   } catch (error) {
-    res.status(500).json({ success: false, error });
+    res.status(500).json({ success: false, error: error.message });
   }
 });
 

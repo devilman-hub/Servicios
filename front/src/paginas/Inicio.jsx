@@ -1,23 +1,25 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Encabezado from "../componentes/Encabezado";
-import { Link } from "react-router-dom";
+import "../css/global.css";
+import "../css/carrusel.css";
+import "../css/encabezado.css";
+import "../css/encabezado_admin.css";
+import "../css/encabezado_usuarios.css";
+import "../css/encabezado_tecnico.css";
+import "../css/filtro_busqueda.css";
+import "../css/footer.css";
+import "../css/formu_reseñas.css";
+import "../css/reseñas.css";
 import Footer from "../componentes/Footer";
-import { useState } from "react";
 
-const categories = [
-    { name: "Fontanería", path: "fontaneria"},
-    { name: "Electricidad", path: "electricidad"},
-    { name: "Jardinería", path: "jardineria"},
-    { name: "Limpieza", path: "limpieza"},
-]
-
-export default function Inicio(){
-    return (
-
-        <div className="inicio-container">
-            <h1> Servicios de Técnicos a Domicilio. </h1>
-            </div>
+export default function Inicio() {
+  return (
+    <div className="inicio-container">
+      <Encabezado />
+      <h1>Servicios de Técnicos a Domicilio</h1>
 
 
-    )
+      <Footer />
+    </div>
+  );
 }

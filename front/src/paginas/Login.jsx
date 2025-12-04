@@ -1,22 +1,31 @@
-import React from "react";
-import Encabezado from "../componentes/Encabezado";
-import Footer from "../componentes/Footer";
+import React, { useState } from "react";
 
 export default function Login() {
+  const [email, setEmail] = useState("");
+  const [contraseña, setContraseña] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await fetch("http://localhost:4000/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, contraseña }),
+      });
+      const data = await res.json();
+      alert(data.message || (data.success ? "Login exitoso" : "Error"));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
-    <div className="login-container">
-      <Encabezado />
-      <h2>Iniciar Sesión</h2>
-      <form>
-        <label>Email:</label>
-        <input type="email" name="email" required />
-
-        <label>Contraseña:</label>
-        <input type="password" name="contraseña" required />
-
-        <button type="submit">Ingresar</button>
-      </form>
-      <Footer />
-    </div>
+    <form onSubmit={handleSubmit}>
+      <label>Email:</label>
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+      <label>Contraseña:</label>
+      <input type="password" value={contraseña} onChange={(e) => setContraseña(e.target.value)} required />
+      <button type="submit">Iniciar Sesión</button>
+    </form>
   );
 }
